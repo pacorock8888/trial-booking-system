@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>試聽表資料填寫</title>
+    <link rel="stylesheet" href="./styles.css?v=20260521_1405" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="view active" id="student-view">
+        <section class="form-cover">
+          <div class="cover-copy">
+            <p class="kicker">paco 老師線上試聽</p>
+            <h1>試聽表資料填寫</h1>
+            <p>請依照目前狀況填寫，方便老師安排試聽與後續說明。</p>
+          </div>
+          <img src="./assets/paco-teacher-cutout.png" alt="paco 老師拿著實驗瓶的插圖" />
+        </section>
+
+        <form id="booking-form" novalidate>
+          <label class="question-card">
+            <span>姓名 <b>*</b></span>
+            <input name="name" type="text" autocomplete="name" required placeholder="請輸入姓名" />
+            <small data-error-for="name"></small>
+          </label>
+
+          <label class="question-card">
+            <span>就讀國中？幾年級？ <b>*</b></span>
+            <input name="grade" type="text" required placeholder="例如：大安國中，國三" />
+            <small data-error-for="grade"></small>
+          </label>
+
+          <fieldset class="question-card choice-card">
+            <legend>目前有補理化嗎 <b>*</b></legend>
+            <label><input type="radio" name="tutoring" value="有" required /> <span>有</span></label>
+            <label><input type="radio" name="tutoring" value="沒有" /> <span>沒有</span></label>
+            <small data-error-for="tutoring"></small>
+          </fieldset>
+
+          <fieldset class="question-card choice-card">
+            <legend>請問是透過什麼平台知道paco老師的？ <b>*</b></legend>
+            <label><input type="radio" name="source" value="ig" required /> <span>ig</span></label>
+            <label><input type="radio" name="source" value="fb" /> <span>fb</span></label>
+            <label><input type="radio" name="source" value="yt" /> <span>yt</span></label>
+            <label><input type="radio" name="source" value="tk" /> <span>tk</span></label>
+            <label><input type="radio" name="source" value="親友介紹" /> <span>親友介紹</span></label>
+            <small data-error-for="source"></small>
+          </fieldset>
+
+          <label class="question-card">
+            <span>最近一次理化段考成績(沒有填無) <b>*</b></span>
+            <input name="score" type="text" required placeholder="例如：78、沒有填無" />
+            <small data-error-for="score"></small>
+          </label>
+
+          <fieldset class="question-card choice-card">
+            <legend>本次試聽課程 <b>*</b></legend>
+            <label><input type="radio" name="course" value="國二理化" required /> <span>國二理化</span></label>
+            <label><input type="radio" name="course" value="國三理化" /> <span>國三理化</span></label>
+            <small data-error-for="course"></small>
+          </fieldset>
+
+          <section class="question-card notice-card">
+            <h2>上課須知 <b>*</b></h2>
+            <ol>
+              <li>
+                paco老師的線上課程是「高互動」進行，希望來試聽的同學也必須跟我互動，我相信這樣你的收穫絕對會比你「純聽」效果來得更好，回答問題不用害怕答錯，你盡可能地發揮，我的班級絕對不會出現也不允許有人嘲笑別人
+              </li>
+              <li>
+                第一次來試聽的同學請把重點放在「喜不喜歡上課的方式」，不是放在「聽不聽得懂」，可能你是中途來的，有些內容聽不懂是正常的，後續paco老師會跟您討論解決方式
+              </li>
+              <li>
+                上課用zoom平台上課，請上課前先自行下載
+                <a href="https://zoom.us/zh-tw/download" target="_blank" rel="noopener">https://zoom.us/zh-tw/download</a>
+              </li>
+              <li>上課禁止錄影，違者將保留法律追訴權</li>
+            </ol>
+            <label class="agree-row">
+              <input name="agreement" type="checkbox" required />
+              <span>我認同，會參與其中</span>
+            </label>
+            <small data-error-for="agreement"></small>
+          </section>
+
+          <label class="question-card">
+            <span>你目前學習理化遇到什麼問題?</span>
+            <textarea name="question" rows="4" placeholder="簡答文字"></textarea>
+          </label>
+
+          <div class="submit-bar">
+            <button class="submit-button" type="submit">送出試聽資料</button>
+            <button class="admin-button" type="button" data-view="teacher">查看回覆</button>
+            <p id="submit-message" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="view" id="complete-view" aria-labelledby="complete-title">
+        <section class="complete-card">
+          <div class="complete-icon" aria-hidden="true">✓</div>
+          <p class="kicker">送出成功</p>
+          <h1 id="complete-title">填寫完成</h1>
+          <p>你的試聽資料已經送出，paco 老師會依照填寫內容安排後續說明。</p>
+          <a class="zoom-link" href="https://zoom.us/zh-tw/download" target="_blank" rel="noopener">下載 Zoom</a>
+          <button class="admin-button" type="button" data-view="student">再填一筆</button>
+        </section>
+      </section>
+
+      <section class="view" id="teacher-view" aria-labelledby="teacher-title">
+        <section class="dashboard-panel">
+          <div class="dashboard-header">
+            <button class="admin-button" type="button" data-view="student">返回表單</button>
+            <h1 id="teacher-title">試聽表回覆</h1>
+          </div>
+
+          <div class="list-tools">
+            <input id="search-input" type="search" placeholder="搜尋姓名、年級、課程" />
+            <button class="admin-button" type="button" id="export-button">匯出 CSV</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>送出時間</th>
+                  <th>姓名</th>
+                  <th>年級</th>
+                  <th>補理化</th>
+                  <th>來源</th>
+                  <th>成績</th>
+                  <th>課程</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="booking-table-body"></tbody>
+            </table>
+          </div>
+          <p class="empty-state" id="empty-state">目前還沒有回覆。</p>
+          <button class="danger-button" type="button" id="clear-demo-button">清空測試資料</button>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="detail-dialog">
+      <div class="dialog-header">
+        <h2>回覆詳細資料</h2>
+        <button class="close-button" type="button" id="close-dialog" aria-label="關閉">×</button>
+      </div>
+      <dl id="detail-list"></dl>
+    </dialog>
+
+    <script src="./app.js?v=20260521_1405"></script>
+  </body>
+</html>
